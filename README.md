@@ -1,50 +1,261 @@
-# Welcome to your Expo app 👋
+# AI Chat Agent Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A futuristic AI chat agent mobile app built with React Native (Expo) that integrates with Kimi K2 API through OpenRouter. Features stunning glassmorphism UI effects, neon accents, and smooth animations.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- **Real-time AI Chat**: Streaming responses with Kimi K2 model via OpenRouter
+- **Futuristic UI**: Glassmorphism design with neon accents and animated backgrounds
+- **Smooth Animations**: 60fps animations with React Native Reanimated 3
+- **Chat History**: Persistent chat sessions with AsyncStorage
+- **Message Management**: Copy, delete, and regenerate messages
+- **Haptic Feedback**: Rich tactile feedback throughout the app
+- **TypeScript**: Full type safety and better DX
 
-   ```bash
-   npm install
-   ```
+## 🛠 Tech Stack
 
-2. Start the app
+- **React Native** with Expo
+- **TypeScript** for type safety
+- **NativeWind** (Tailwind CSS) for styling
+- **React Native Reanimated 3** for animations
+- **Zustand** for state management
+- **AsyncStorage** for data persistence
+- **OpenRouter API** for AI integration
+- **Expo Blur** for glassmorphism effects
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Getting Started
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js 18+
+- Expo CLI
+- OpenRouter API key (get one from [openrouter.ai](https://openrouter.ai))
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Installation
 
-## Get a fresh project
-
-When you're ready, run:
+1. Clone the repository:
 
 ```bash
-npm run reset-project
+git clone <repository-url>
+cd ai-chat-app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Start the development server:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm start
+```
 
-## Join the community
+4. Run on your device:
+   - **iOS**: Use Camera app to scan QR code
+   - **Android**: Use Expo Go app to scan QR code
+   - **Web**: Press `w` in terminal
 
-Join our community of developers creating universal apps.
+### API Key Setup
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Note: A default API key is pre-configured for testing, but you can add your own:**
+
+1. Get your OpenRouter API key from [openrouter.ai](https://openrouter.ai)
+2. Open the app and tap the menu icon in the header
+3. Enter your API key in the settings modal
+4. Start chatting!
+
+**Current Model: `moonshotai/kimi-k2:free`**
+
+## 📱 Usage
+
+### Basic Chat
+
+- Type your message in the input field at the bottom
+- Tap the send button or press enter
+- Watch as the AI responds with streaming text using Kimi K2 model
+
+### Message Actions
+
+- **Long press** any message to see options:
+  - Copy message text
+  - Delete message
+  - Regenerate AI response (for assistant messages)
+
+### Chat Management
+
+- Tap the **+** button in header to create a new chat
+- Pull down to refresh chat history
+- Chat sessions are automatically saved
+
+### Settings
+
+- Tap the menu button to open settings
+- Configure your OpenRouter API key
+- View connection status
+
+## 🎨 Design System
+
+### Colors
+
+- **Primary**: #00F5FF (Electric Cyan)
+- **Secondary**: #8A2BE2 (Blue Violet)
+- **Background**: #0A0A0A (Rich Black)
+- **Glass Effect**: rgba(255,255,255,0.05)
+
+### Components
+
+#### UI Components
+
+- `AnimatedBackground` - Animated gradient background with floating particles
+- `GlassContainer` - Glassmorphism container with blur effects
+- `NeonButton` - Glowing gradient buttons with haptic feedback
+
+#### Chat Components
+
+- `ChatBubble` - Message bubbles with glassmorphism styling
+- `MessageInput` - Floating input with send button
+- `TypingIndicator` - Animated typing dots
+- `ChatHeader` - Header with title and navigation
+- `SettingsModal` - Slide-up settings panel
+
+## 🔧 Configuration
+
+### OpenRouter Settings
+
+The app uses the **Kimi K2 Free model** (`moonshotai/kimi-k2:free`) by default. You can modify the model in `src/services/openRouterAPI.ts`:
+
+```typescript
+const MODEL = "moonshotai/kimi-k2:free";
+```
+
+**Included API Key**: The app comes with a pre-configured API key for immediate testing. The key is automatically loaded on first launch.
+
+### Styling
+
+Customize the design system in `tailwind.config.js`:
+
+```javascript
+colors: {
+  'electric-cyan': '#00F5FF',
+  'blue-violet': '#8A2BE2',
+  'rich-black': '#0A0A0A',
+  // ... more colors
+}
+```
+
+## 📂 Project Structure
+
+```
+src/
+├── components/
+│   ├── chat/           # Chat-related components
+│   │   ├── ChatBubble.tsx
+│   │   ├── MessageInput.tsx
+│   │   ├── TypingIndicator.tsx
+│   │   ├── ChatHeader.tsx
+│   │   └── SettingsModal.tsx
+│   └── ui/            # Reusable UI components
+│       ├── GlassContainer.tsx
+│       ├── NeonButton.tsx
+│       └── AnimatedBackground.tsx
+├── screens/
+│   └── ChatScreen.tsx # Main chat screen
+├── services/
+│   └── openRouterAPI.ts # API integration
+├── hooks/
+│   └── useChat.ts     # Chat functionality hook
+├── store/
+│   └── chatStore.ts   # Zustand store
+├── types/
+│   └── index.ts       # TypeScript interfaces
+└── index.ts           # Component exports
+```
+
+## 🔥 Key Features Implemented
+
+### ✅ Core Chat Interface
+
+- [x] Streaming AI responses
+- [x] Message bubbles with glassmorphism
+- [x] Animated message entry/exit
+- [x] Real-time typing indicators
+- [x] Message timestamps
+
+### ✅ UI/UX Polish
+
+- [x] Animated background with particles
+- [x] Glassmorphism effects throughout
+- [x] Neon glow animations
+- [x] Haptic feedback on interactions
+- [x] Smooth 60fps animations
+
+### ✅ Functionality
+
+- [x] OpenRouter API integration
+- [x] Chat session persistence
+- [x] Message management (copy/delete/regenerate)
+- [x] API key configuration
+- [x] Error handling and validation
+- [x] Pull-to-refresh
+
+### ✅ Developer Experience
+
+- [x] Full TypeScript support
+- [x] Clean component architecture
+- [x] Proper error boundaries
+- [x] Production-ready code structure
+
+## 🚀 Future Enhancements
+
+- [ ] Voice input/output
+- [ ] Message search functionality
+- [ ] Custom themes
+- [ ] Export chat history
+- [ ] Multiple AI model support
+- [ ] Message reactions
+- [ ] Dark/light mode toggle
+- [ ] Push notifications
+
+## 📱 Screenshots
+
+_Screenshots will be added once the app is fully tested on devices_
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**App won't start:**
+
+- Clear metro cache: `npm start -- --clear`
+- Restart the bundler
+- Check Node.js version (18+)
+
+**API errors:**
+
+- Verify OpenRouter API key is correct
+- Check internet connection
+- Ensure API key has credits
+
+**Styling issues:**
+
+- Clear Metro cache
+- Restart development server
+- Check NativeWind setup
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+---
+
+**Built with ❤️ using React Native, TypeScript, and OpenRouter AI**
